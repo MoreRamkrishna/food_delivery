@@ -2,6 +2,7 @@
 from fastapi import FastAPI
 from pydantic import BaseModel, Field
 from controllers.dashabord_controller import create_dashboard_router
+from controllers.food_controller import create_food_router
 
 class MealCreate(BaseModel):
     name: str
@@ -15,6 +16,7 @@ meals = [
 ]
 
 app.include_router(create_dashboard_router(meals))
+app.include_router(create_food_router(meals))
 
 @app.get("/meals")
 def list_meals():

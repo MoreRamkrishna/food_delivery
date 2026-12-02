@@ -1,4 +1,5 @@
 from flask import Flask, render_template_string, request, redirect, url_for
+from controllers.food_controller import create_food_blueprint
 
 app = Flask(__name__)
 
@@ -59,6 +60,7 @@ PAGE = """
                 <div class="cart-row"><span>{{ item.name }}</span><span>₹{{ item.price }}</span></div>
                 {% endfor %}
                 <p><strong>Total: ₹{{ total }}</strong></p>
+                <a href="{{ url_for('foods.generate_bill') }}" target="_blank" rel="noopener">Generate bill</a>
             {% else %}
                 <p class="empty">Your cart is empty.</p>
             {% endif %}
@@ -67,6 +69,8 @@ PAGE = """
 </body>
 </html>
 """
+
+app.register_blueprint(create_food_blueprint(menu, cart))
 
 
 @app.route("/")
